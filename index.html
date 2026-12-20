@@ -30,7 +30,7 @@ fbq('track', 'PageView');
 html{-webkit-text-size-adjust:100%}
 body{
   min-height:100vh;min-height:100dvh;color:var(--ivory);background:var(--ink);
-  font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans",sans-serif;line-height:1.5;
+  font-family:Roboto,"Segoe UI","Helvetica Neue",Arial,"Noto Sans",sans-serif;line-height:1.5;
   padding:max(22px,env(safe-area-inset-top)) 16px max(26px,env(safe-area-inset-bottom));
   display:flex;justify-content:center;position:relative;overflow-x:hidden;
 }
@@ -42,51 +42,59 @@ body::before{
     radial-gradient(60% 38% at 82% 0%,rgba(244,194,77,.22),transparent 70%),
     linear-gradient(180deg,#0b1240 0%,var(--ink) 55%);
 }
-body::after{
-  content:"";position:fixed;left:50%;bottom:-40px;width:320px;height:46vh;transform:translateX(-50%);z-index:-1;
-  border:2px solid rgba(246,241,227,.07);border-bottom:0;border-radius:6px 6px 0 0;
-  background:linear-gradient(180deg,transparent,rgba(246,241,227,.03));
-}
 main{width:100%;max-width:440px;display:flex;flex-direction:column;align-items:center;text-align:center}
 .dp{
-  position:relative;width:176px;height:176px;border-radius:50%;margin-top:6px;padding:5px;
+  position:relative;width:118px;height:118px;border-radius:50%;margin-top:2px;padding:4px;
   background:conic-gradient(from 210deg,var(--gold),var(--gold2),#b98a22,var(--gold));
-  box-shadow:0 0 0 8px rgba(244,194,77,.10),0 22px 50px rgba(79,124,255,.35);
+  box-shadow:0 0 0 6px rgba(244,194,77,.10),0 14px 34px rgba(79,124,255,.35);
 }
-.dp img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:4px solid var(--ink)}
+.dp img{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block;border:3px solid var(--ink)}
 h1{
-  font-size:clamp(32px,10vw,44px);line-height:1.05;margin-top:26px;font-weight:800;letter-spacing:-.025em;
+  font-size:clamp(28px,8.4vw,38px);line-height:1.08;margin-top:16px;font-weight:800;letter-spacing:-.025em;
   background:linear-gradient(180deg,#fff 20%,var(--gold2));-webkit-background-clip:text;background-clip:text;color:transparent;
 }
-.sub{color:var(--mute);margin-top:12px;font-size:16.5px;max-width:32ch}
+.sub{color:var(--mute);margin-top:8px;font-size:15px;max-width:32ch}
 .card{
-  width:100%;margin-top:28px;padding:20px 18px 18px;border-radius:24px;text-align:left;
+  width:100%;margin-top:22px;padding:16px 16px 10px;border-radius:24px;text-align:left;
   background:var(--card);border:1px solid var(--edge);
   -webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);
 }
 .card h2{font-size:17px;font-weight:700;padding:0 4px 6px}
-.row{display:flex;gap:14px;align-items:center;padding:13px 4px;border-top:1px solid var(--edge)}
+.row{display:flex;gap:14px;align-items:center;padding:11px 4px;border-top:1px solid var(--edge)}
 .row:first-of-type{border-top:0}
 .ic{flex:none;width:42px;height:42px;border-radius:13px;display:grid;place-items:center;background:linear-gradient(145deg,rgba(79,124,255,.35),rgba(79,124,255,.08));border:1px solid rgba(79,124,255,.4)}
 .ic svg{width:22px;height:22px;stroke:var(--gold2);fill:none;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
 .row b{display:block;font-size:15.5px}
 .row span{display:block;font-size:13.5px;color:var(--mute);line-height:1.4}
 .cta{
-  position:relative;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:14px;min-height:60px;
-  border-radius:18px;text-decoration:none;color:#2a1c00;font-weight:800;font-size:18.5px;
+  position:relative;overflow:hidden;display:flex;align-items:center;justify-content:center;gap:10px;width:100%;margin-top:18px;min-height:62px;
+  border-radius:18px;text-decoration:none;color:#2a1c00;font-weight:800;font-size:19px;
   background:linear-gradient(180deg,var(--gold2),var(--gold) 60%,#e0a52c);
-  box-shadow:0 12px 30px rgba(244,194,77,.32),inset 0 1px 0 rgba(255,255,255,.6);
-  transition:transform .12s ease;
+  box-shadow:0 12px 30px rgba(244,194,77,.34),inset 0 1px 0 rgba(255,255,255,.6);
+  transition:transform .15s ease,box-shadow .15s ease,filter .15s ease;
+  animation:wiggle 2.8s ease-in-out infinite,ring 2.8s ease-out infinite;
 }
-.cta:active{transform:scale(.98)}
+.cta::after{content:"";position:absolute;top:0;left:-60%;width:40%;height:100%;
+  background:linear-gradient(100deg,transparent,rgba(255,255,255,.65),transparent);transform:skewX(-20deg);
+  animation:shine 2.8s ease-in-out infinite}
+.cta:hover,.cta:focus-visible{transform:translateY(-2px) scale(1.03);filter:brightness(1.06);box-shadow:0 16px 38px rgba(244,194,77,.5),inset 0 1px 0 rgba(255,255,255,.6);animation-play-state:paused}
+.cta:active{transform:scale(.97)}
 .cta:focus-visible{outline:3px solid #fff;outline-offset:3px}
 .cta svg{width:23px;height:23px;fill:currentColor}
-.note{font-size:13px;color:var(--mute);text-align:center;margin-top:11px}
+.cta .arr{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;animation:nudge 1s ease-in-out infinite}
+@keyframes wiggle{0%,60%,100%{transform:none}64%{transform:rotate(-1.6deg) scale(1.02)}70%{transform:rotate(1.6deg) scale(1.02)}76%{transform:rotate(-1.2deg)}82%{transform:rotate(1.2deg)}88%{transform:none}}
+@keyframes ring{0%{box-shadow:0 12px 30px rgba(244,194,77,.34),0 0 0 0 rgba(244,194,77,.55)}70%,100%{box-shadow:0 12px 30px rgba(244,194,77,.34),0 0 0 16px rgba(244,194,77,0)}}
+@keyframes shine{0%,55%{left:-60%}85%,100%{left:130%}}
+@keyframes nudge{50%{transform:translateX(5px)}}
+.note{font-size:12.5px;color:var(--mute);text-align:center;margin-top:9px}
 .legal{margin-top:24px;font-size:12px;line-height:1.55;color:#8791b8;max-width:42ch}
+.ads{margin-top:14px;font-size:12.5px;color:var(--mute)}
+.ads a{color:var(--gold2);font-weight:600;text-decoration:none;border-bottom:1px solid rgba(255,223,143,.4);padding:4px 2px}
+.ads a:focus-visible{outline:2px solid #fff;outline-offset:2px}
 details{margin-top:12px;font-size:12px;color:#8791b8;max-width:42ch;text-align:left}
 summary{cursor:pointer;text-align:center;color:var(--mute);padding:6px}
 details p{margin-top:6px}
-@media (prefers-reduced-motion:reduce){.cta{transition:none}}
+@media (prefers-reduced-motion:reduce){.cta,.cta::after,.cta .arr{animation:none;transition:none}}
 </style>
 </head>
 <body>
@@ -95,19 +103,22 @@ details p{margin-top:6px}
   <h1>Sai Neha Prediction</h1>
   <p class="sub">Free cricket knowledge and match analysis, explained in simple words.</p>
 
+  <a id="join" class="cta" href="https://t.me/+gnPHOmfyJ4djOTJl" rel="noopener">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 3.4 2.6 10.8c-1 .4-1 1.1-.2 1.3l4.9 1.5 1.9 5.8c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L23 4.5c.3-1.2-.4-1.7-1.1-1.1zM8.6 13.3l9.6-6c.5-.3.9-.1.5.2l-7.8 7-.3 3.3z"/></svg>
+      Join Telegram Channel
+      <svg class="arr" viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>
+    </a>
+  <p class="note">Opens in the Telegram app. Free to read.</p>
+
   <section class="card" aria-label="What you get">
     <h2>What you will find</h2>
     <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><rect x="9" y="3" width="6" height="18" rx="1.5"/><path d="M9 8h6M9 13h6"/></svg></div><div><b>Pitch and weather notes</b><span>How conditions can shape a match</span></div></div>
     <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 19V9M10 19V5M16 19v-8M22 19H2"/></svg></div><div><b>Team form and roles</b><span>Simple breakdowns of recent matches</span></div></div>
     <div class="row"><div class="ic"><svg viewBox="0 0 24 24"><path d="M4 5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2z"/><path d="M4 19V5"/></svg></div><div><b>Cricket basics</b><span>Rules and terms explained for learners</span></div></div>
-    <a id="join" class="cta" href="https://t.me/SAINEHAaaaa" rel="noopener">
-      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21.9 3.4 2.6 10.8c-1 .4-1 1.1-.2 1.3l4.9 1.5 1.9 5.8c.2.6.4.8.9.8.4 0 .6-.2.9-.5l2.3-2.2 4.8 3.5c.9.5 1.5.2 1.7-.8L23 4.5c.3-1.2-.4-1.7-1.1-1.1zM8.6 13.3l9.6-6c.5-.3.9-.1.5.2l-7.8 7-.3 3.3z"/></svg>
-      Join Telegram Channel
-    </a>
-    <p class="note">Opens in the Telegram app. Free to read.</p>
   </section>
 
   <p class="legal">For learning and information only. Content is opinion-based analysis and not advice. No outcome is guaranteed. Intended for adults aged 18+. Not affiliated with the ICC, BCCI or any cricket board or team.</p>
+  <p class="ads">Ads by <a href="https://t.me/Ram_Ads_Agencyy?text=I%20am%20coming%20from%20your%20landing%20page" rel="noopener">@Ram_Ads_Agencyy</a></p>
   <details>
     <summary>Privacy and terms</summary>
     <p>This page uses the Meta Pixel to measure visits and button clicks so we can understand how the page performs. We do not collect your name, phone number or any personal details on this page. Telegram is a separate service with its own privacy policy. Content in the channel is shared for general knowledge and entertainment only.</p>
